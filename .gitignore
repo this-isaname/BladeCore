@@ -1,0 +1,67 @@
+# UnityBasics — keep Assets (including .meta), Packages and ProjectSettings.
+# Unity caches, temporary files and per-user editor settings
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.utmp/
+
+# Local builds, captures and crash reports
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+/[Ee]xported[Oo]bj/
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+/sysinfo.txt
+/crashlytics-build.properties
+/*.apk
+/*.aab
+/*.unitypackage
+/*.app/
+/*.exe
+/*.log
+/*.tmp
+
+# Visual Studio, Rider and generated root-level solution files
+/.vs/
+/.vsconfig
+/.vscode/
+/.idea/
+/.consulo/
+/.gradle/
+/*.csproj
+/*.unityproj
+/*.sln
+/*.slnx
+/*.suo
+/*.user
+/*.userprefs
+/*.DotSettings.user
+/*.pidb
+/*.booproj
+/*.opendb
+/*.VC.db
+/*.pdb
+/*.mdb
+/*.rsp.user
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local credentials and signing keys
+/.env
+/.env.*
+!/.env.example
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.keystore.meta
+*.jks.meta
+*.pfx.meta
+*.p12.meta
