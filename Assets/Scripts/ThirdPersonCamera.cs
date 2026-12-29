@@ -29,6 +29,10 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private void Update()
     {
+        if(Cursor.lockState != CursorLockMode.Locked)
+        {
+            return;
+        }
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
         yaw += mouseX * mouseSensitivity;
@@ -157,4 +161,5 @@ public class ThirdPersonCamera : MonoBehaviour
         }
         return sphereSafeRadius;
     }
+
 }
