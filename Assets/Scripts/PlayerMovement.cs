@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Min(0f)] float moveSpeed = 5f;
     [SerializeField, Min(0f)] float rotationSpeed = 360f;
     [SerializeField, Min(1f)] float sprintMultiplier = 1.5f;
-
+    [SerializeField] Transform mainCameraTransform;
     Vector3 moveInput;
     Rigidbody playerRigidbody;
     bool isSprinting;
@@ -19,13 +19,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
-        Vector3 oldVector = moveInput;
         moveInput =  ReadInput();
-
-        //if (moveInput != oldVector)
-        //{
-        //    Debug.Log($"角色移动量:{moveInput}");
-        //} 测试使用
     }
 
     private void FixedUpdate()
@@ -54,7 +48,11 @@ public class PlayerMovement : MonoBehaviour
             direction += Vector3.back;
         }
         isSprinting = Input.GetKey(KeyCode.LeftShift);
-        direction = Vector3.ClampMagnitude(direction,1f);
+        direction = Vector3.ClampMagnitude(direction, 1f);
+        if (mainCameraTransform != null)
+        {
+            direction = GetCameraRelativeDirection(direction);
+        }
         return direction;
     }
 
@@ -80,5 +78,12 @@ public class PlayerMovement : MonoBehaviour
             targetRotation,
             rotationSpeed * Time.fixedDeltaTime);
         playerRigidbody.MoveRotation(nextRotation);
+    }
+
+    private Vector3 GetCameraRelativeDirection(Vector3 inputDirection)
+    {
+        Vector3 forward = Vector3.ProjectOnPlane(mainCameraTransform.forward, Vector3.up).normalized;
+        Vector3 right = Quaternion.Euler(0, 90, 0) * forward;
+        return inputDirection.z * forward + inputDirection.x * right;
     }
 }
