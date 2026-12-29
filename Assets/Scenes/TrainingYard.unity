@@ -232,6 +232,11 @@ MonoBehaviour:
   distance: 6
   lookAtHeight: 0.5
   mouseSensitivity: 3
+  minPitch: -5
+  maxPitch: 60
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &341491443
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,7 +412,7 @@ GameObject:
   - component: {fileID: 419287202}
   - component: {fileID: 419287201}
   - component: {fileID: 419287200}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512,7 +517,7 @@ GameObject:
   - component: {fileID: 604602000}
   - component: {fileID: 604601999}
   - component: {fileID: 604601998}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
