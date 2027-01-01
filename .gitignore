@@ -1,4 +1,4 @@
-# UnityBasics — keep Assets (including .meta), Packages and ProjectSettings.
+# BladeCore — keep Assets (including .meta), Packages and ProjectSettings.
 # Unity caches, temporary files and per-user editor settings
 /[Ll]ibrary/
 /[Tt]emp/
